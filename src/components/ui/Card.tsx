@@ -1,5 +1,6 @@
 import { MapPin, Users } from "lucide-react";
 import Button from "./Button";
+import React from "react";
 
 interface CompanyCardProps {
   name: string;
@@ -16,6 +17,18 @@ const Card = ({
   stipend,
   eligibleStudents,
 }: CompanyCardProps) => {
+  const [isApplying, setIsApplying] = React.useState(false);
+
+  const handleClick = () => {
+    console.log("you have applied");
+    setIsApplying(true);
+
+    setTimeout(() => {
+      setIsApplying(false);
+      alert("You have successfully applied for this internship!");
+    }, 2000);
+  };
+
   return (
     <div className="bg-card border border-border rounded-lg p-6 hover:shadow-lg transition-shadow">
       <div className="mb-4">
@@ -59,8 +72,10 @@ const Card = ({
       </div>
 
       <Button
-        label=" View Details"
+        label="Apply Now"
         className="w-full mt-4 cursor-pointer bg-blue-500 text-center text-primary-foreground font-medium py-2 rounded-lg hover:opacity-90 transition-opacity"
+        onClick={handleClick}
+        loading={isApplying}
       />
     </div>
   );

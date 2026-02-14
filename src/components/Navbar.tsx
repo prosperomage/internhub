@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Briefcase } from "lucide-react";
 const Navbar = () => {
   return (
@@ -8,15 +9,21 @@ const Navbar = () => {
             <div className="bg-primary text-primary-foreground p-2 rounded-lg">
               <Briefcase className="w-6 h-6" />
             </div>
-            <h1 className="text-2xl font-bold text-foreground">InternHub</h1>
+            <Link to="/" className="text-2xl font-bold text-foreground">
+              InternHub
+            </Link>
           </div>
           <div className="flex items-center gap-4">
-            <a className="text-foreground cursor-pointer hover:text-primary transition-colors">
+            <Link to="/blogs" className="hover:text-blue-400 transition-colors">
               Blogs
-            </a>
-            <a className="text-foreground cursor-pointer hover:text-primary transition-colors">
-               Company
-            </a>
+            </Link>
+
+            <Link
+              to="/companies"
+              className="text-foreground cursor-pointer hover:text-primary transition-colors"
+            >
+              Company
+            </Link>
             <button className="bg-primary cursor-pointer  text-primary-foreground px-4 py-2 rounded-lg hover:bg-opacity-90 transition-all">
               Login
             </button>

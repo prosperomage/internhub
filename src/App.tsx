@@ -1,14 +1,23 @@
+import { createRouter, RouterProvider } from "@tanstack/react-router"
+import { routeTree } from "./routeTree.gen"
 
-import Body from "./components/Body";
-import Navbar from "./components/Navbar";
+const router  = createRouter({
+  routeTree,
+})
 
-function App() {
-  return (
-    <>
-      <Navbar />
-      <Body />
-    </>
-  );
+declare module '@tanstack/react-router' { 
+  interface Register {
+    router: typeof router
+  }
 }
 
-export default App;
+function App() {
+  
+
+  return (
+   <RouterProvider router={router} />
+  
+  )
+}
+
+export default App
