@@ -2,6 +2,7 @@ import { MapPin, Users } from "lucide-react";
 import Button from "./Button";
 import React from "react";
 
+
 interface CompanyCardProps {
   name: string;
   address: string;
@@ -70,7 +71,7 @@ const Card = ({
           ))}
         </div>
       </div>
-
+      
       <Button
         label="Apply Now"
         className="w-full mt-4 cursor-pointer bg-blue-500 text-center text-primary-foreground font-medium py-2 rounded-lg hover:opacity-90 transition-opacity"

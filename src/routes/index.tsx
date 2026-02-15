@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Body from "../components/Body";
-import Navbar from "../components/Navbar";
+// import Navbar from "../components/Navbar";
 
 export const Route = createFileRoute("/")({
   component: RouteComponent,
@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
 function RouteComponent() {
   return (
     <>
-      <Navbar />
+      {/* <Navbar /> */}
       <Body />
     </>
   );

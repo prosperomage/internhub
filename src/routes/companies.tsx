@@ -5,5 +5,5 @@ export const Route = createFileRoute('/companies')({
 })
 
 function RouteComponent() {
-  return <div>Hello "/companies"!</div>
+  return <div className='max-w-7xl mx-auto '>Hello "/companies"!</div>
 }

@@ -24,7 +24,7 @@ const Navbar = () => {
             >
               Company
             </Link>
-            <button className="bg-primary cursor-pointer  text-primary-foreground px-4 py-2 rounded-lg hover:bg-opacity-90 transition-all">
+            <button className="bg-primary cursor-pointer  text-primary-foreground px-4 py-2 rounded-lg hover:bg-[#646cff] transition-all">
               Login
             </button>
           </div>
