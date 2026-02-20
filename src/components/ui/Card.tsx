@@ -60,11 +60,11 @@ const Card = ({
         <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase">
           Eligible Programs
         </p>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 h-14 items-center">
           {eligibleStudents.map((program) => (
-            <span
+            <span 
               key={program}
-              className="bg-secondary text-secondary-foreground text-xs px-3 py-1 rounded-full"
+              className="bg-secondary text-secondary-foreground text-center text-xs px-3 py-1 rounded-full"
             >
               {program}
             </span>
