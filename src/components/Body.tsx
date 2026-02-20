@@ -13,6 +13,7 @@ const Body = () => {
             <p className="text-lg text-muted-foreground mb-8">
               Browse top companies offering internships across diverse fields.
               Apply now and kickstart your career journey.
+              
             </p>
           </div>
         </div>
