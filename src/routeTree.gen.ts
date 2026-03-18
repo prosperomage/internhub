@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as CompaniesRouteImport } from './routes/companies'
 import { Route as BlogsRouteImport } from './routes/blogs'
+import { Route as BlogDetailRouteImport } from './routes/BlogDetail'
 import { Route as IndexRouteImport } from './routes/index'
 
 const ProfileRoute = ProfileRouteImport.update({
@@ -29,6 +30,11 @@ const BlogsRoute = BlogsRouteImport.update({
   path: '/blogs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogDetailRoute = BlogDetailRouteImport.update({
+  id: '/BlogDetail',
+  path: '/BlogDetail',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -37,12 +43,14 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/BlogDetail': typeof BlogDetailRoute
   '/blogs': typeof BlogsRoute
   '/companies': typeof CompaniesRoute
   '/profile': typeof ProfileRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/BlogDetail': typeof BlogDetailRoute
   '/blogs': typeof BlogsRoute
   '/companies': typeof CompaniesRoute
   '/profile': typeof ProfileRoute
@@ -50,20 +58,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/BlogDetail': typeof BlogDetailRoute
   '/blogs': typeof BlogsRoute
   '/companies': typeof CompaniesRoute
   '/profile': typeof ProfileRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/blogs' | '/companies' | '/profile'
+  fullPaths: '/' | '/BlogDetail' | '/blogs' | '/companies' | '/profile'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/blogs' | '/companies' | '/profile'
-  id: '__root__' | '/' | '/blogs' | '/companies' | '/profile'
+  to: '/' | '/BlogDetail' | '/blogs' | '/companies' | '/profile'
+  id: '__root__' | '/' | '/BlogDetail' | '/blogs' | '/companies' | '/profile'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BlogDetailRoute: typeof BlogDetailRoute
   BlogsRoute: typeof BlogsRoute
   CompaniesRoute: typeof CompaniesRoute
   ProfileRoute: typeof ProfileRoute
@@ -92,6 +102,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/BlogDetail': {
+      id: '/BlogDetail'
+      path: '/BlogDetail'
+      fullPath: '/BlogDetail'
+      preLoaderRoute: typeof BlogDetailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -104,6 +121,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BlogDetailRoute: BlogDetailRoute,
   BlogsRoute: BlogsRoute,
   CompaniesRoute: CompaniesRoute,
   ProfileRoute: ProfileRoute,

@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+
 import type { BlogPost } from "../../types";
 
 interface props {
@@ -19,12 +19,12 @@ const BlogCard = ({ blog }: props) => {
       </p>
       <p className="mt-2 text-gray-700">{blog.excerpt}</p>
 
-      <Link
-        to={`/blog/${blog.slug}`}
+     <div>
+       
         className="text-blue-600 font-semibold mt-3 inline-block"
-      >
+      
         Read More →
-      </Link>
+      </div>v
     </div>
   );
 };
